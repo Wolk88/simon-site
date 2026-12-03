@@ -43,6 +43,27 @@ The version you are running is shown at the bottom of Settings, under General.</
 <p>Older entries describe every feature SiMon has had. Which of them your copy includes
 depends on where it came from; Settings always shows what is actually available.</p>
 
+<h2>Version 1.9.1</h2>
+<p class="date">3 December 2026</p>
+<p>This release is for the download from this site.</p>
+
+<h3>Fixed: memory grew after a visit to Settings, Fans</h3>
+<p>After the Settings window had been opened on the Fans section once, SiMon kept taking
+more memory until it was restarted, also with the window closed. A copy that ran for a
+week reached 3.9 GB. The closed window stayed in memory and its Fans section went on
+updating once a second; on macOS 27 every such update leaves a small record behind. Now
+the window is destroyed when you close it. I saw this on macOS 27 and did not check
+older systems.</p>
+<p>While the Settings window is open on the Fans section, memory still grows slowly;
+it is all released when the window is closed. If your copy has grown, this update
+restarts it and the memory comes back.</p>
+
+<h3>Top apps by graphics load</h3>
+<p>The list of the heaviest apps in the panel has a third order, GPU, and a column with
+the share of time the graphics processor spent on each app. WindowServer appears here
+too; its processor time and memory are not available to SiMon, so those columns show a
+dash.</p>
+
 <h2>Version 1.9.0</h2>
 <p class="date">26 November 2026</p>
 

@@ -31,62 +31,100 @@
 <body>
 
 <h1>Privacy Policy</h1>
-<p class="updated">SiMon - System Monitor. Last updated: 3 December 2026.</p>
+<p class="updated">SiMon - System Monitor. Updated 22 December 2026.</p>
 
-<p class="lede">SiMon does not collect any data about you. Nothing is sent anywhere,
-ever. There is no analytics, no telemetry, no crash reporting and no advertising.</p>
+<p class="lede">Your Mac’s sensor readings, process names and logs stay on your Mac.
+Sharing usage statistics is optional. You can send feedback even if you turn sharing off.</p>
 
-<h2>What the app reads</h2>
-<p>SiMon reads hardware readings from your Mac to display them in the menu bar:
-processor and memory load, graphics and Neural Engine activity, component
-temperatures and fan speed, power draw, and network and disk speed (the amount of
-data only, never its contents or addresses). While the panel is open, the edition
-downloaded from this site also reads which of your apps use the most processor time,
-memory and graphics time. These readings are used only to draw the interface, to raise the alerts
-you have switched on and, in the same edition, to apply your fan rules. They are kept
-in memory for the recent history graph and are discarded when the app quits. They
-never leave your Mac.</p>
-<p>The load, memory, temperature, fan and power readings are also written to CSV files
-in a folder on your Mac and deleted after 7, 30 or 90 days, as you choose. This log
-contains no app names and can be switched off with "Keep a detailed log" in Settings;
-the files already written then stay in the folder until you delete them.</p>
-<p>The actions SiMon offers to the
-Shortcuts app hand readings to the shortcut you built; what the shortcut does with them
-is up to you.</p>
+<h2>Usage statistics</h2>
+<p>On first launch, the website edition (1.10.0 and later) shows a checked box.
+Uncheck it or choose Turn Off to decline. The Mac App Store edition (1.3.0 and later)
+waits for you to choose Share Statistics. If you previously agreed to reports without
+an installation ID, SiMon asks again before sending reports with the ID. If you declined,
+sharing stays off. All monitoring features work with sharing off.</p>
 
-<h2>What the app stores</h2>
-<p>Your preferences, such as which metrics are visible, the polling interval and
-graph colours, are stored locally on your Mac by the standard macOS preferences
-system. They contain no personal information and are removed when you delete the
-app.</p>
+<h3>What the installation ID does</h3>
+<p>When you enable sharing, SiMon generates a random installation ID for that edition
+on your Mac. Each daily report includes the same ID until you turn sharing off.
+The ID survives restarts and app updates. SiMon generates it independently of your
+hardware, serial number and Apple Account. The website and Mac App Store editions
+use separate IDs.</p>
+<p>The ID lets the developer link reports from the same installation across days
+and versions, count active installations and see how often people return.
+The reports are pseudonymous. Someone with access to them can see the usage
+history associated with an ID. The ID does not tell the developer your name.</p>
 
-<h2>Network</h2>
-<p>The Mac App Store edition makes no network connections at all.</p>
-<p>The edition downloaded from this site contacts GitHub on its own, and nothing else:
-once a day and on launch it asks the public releases page whether a newer version exists, and it
-downloads that version when you press Update or have switched automatic installation on.
-These requests carry no information about you or your Mac beyond what any web request
-carries (your IP address, seen by GitHub). Readings never leave the machine, and the app
-works the same with networking disabled.</p>
-<p>The one other connection happens only when you press "Measure connection speed":
-SiMon then runs the <code>networkQuality</code> tool that comes with macOS, and that
-tool exchanges test data with Apple's servers. The disk speed measurement works
-entirely on your Mac.</p>
+<h3>What each report contains</h3>
+<p>SiMon prepares one report per active day (UTC) and sends it after the day ends.
+Open Settings → Statistics to inspect the draft, pending reports and recent sent
+reports, including the installation ID and the JSON.</p>
+<ul>
+<li>The installation ID and a separate random report ID to prevent duplicate counting.</li>
+<li>The day, edition and version of SiMon, major macOS version and chip family.</li>
+<li>Selected menu items, layout, sampling interval and sensor categories.</li>
+<li>Features used, launches, panel opens, lost sensor readings and ranges for awake time
+and SiMon’s peak memory use. On days 0, 1, 7 and 30 the report also includes the day
+number since sharing began.</li>
+</ul>
+<p>Reports exclude names, email addresses, account details, serial numbers, sensor
+readings, process names, files and logs. Usage statistics help the developer decide
+which features to improve and identify problems with sensor access and memory use.</p>
 
-<h2>Third parties</h2>
-<p>SiMon contains no third-party frameworks, SDKs or trackers. No data is shared
-with anyone, because none is gathered in the first place.</p>
+<h3>Where reports go</h3>
+<p>SiMon encrypts the report, including both IDs, on your Mac before sending it over
+HTTPS to stats.mvolkovnikov.ru. The gateway in the United States sees your IP address
+and a separate upload key. It uses them to limit requests. Access logging is off for
+these requests. The gateway stores a hash of the key, timestamps, upload counts and
+byte totals separately from the encrypted reports. The reports exclude your IP
+address and upload key. The key expires after 90 days of inactivity.</p>
+<p>The gateway queues encrypted reports for up to 28 days. The developer’s reporting
+server decrypts them and keeps each report, including its installation ID, for
+12 months after receipt. The dashboard shows aggregate figures without IDs. A group
+can contain just one report, especially for uncommon configurations.</p>
 
-<h2>Children</h2>
-<p>The app is suitable for all ages and collects no data from anyone, including
-children.</p>
+<h3>How to stop sharing or reset your ID</h3>
+<p>Turn off Share usage statistics in Settings → Statistics. SiMon stops collecting
+usage statistics and removes the installation ID, draft, pending reports and history
+of sent reports from this Mac. It asks the gateway to revoke the upload key and
+retries if offline. With sharing on, the local history covers the last seven days.</p>
+<p>Turning sharing off does not recall reports already uploaded. The retention periods
+above still apply. To request deletion of stored reports, copy the installation ID
+from a report before turning sharing off and email the developer. You can also give
+the report ID to identify a specific report.</p>
+<p>If you turn sharing back on, SiMon shows the notice again and generates a new
+random ID after you confirm. The next report contains no reference to the old ID.</p>
+
+<h2>Feedback</h2>
+<p>In Settings → About → Feedback, choosing Send transmits the topic, message, optional
+reply address and a random receipt number over HTTPS to the US gateway. The gateway
+can read your message and sees your IP address during the connection. The developer receives your message through Mail.ru at
+simon_app@mail.ru. The form attaches no installation ID, usage report, upload key, log or device details.
+The gateway keeps a receipt number, time and status to prevent duplicate messages and removes
+receipts older than a day on the next submission. The message and any reply address remain in
+the developer’s mailbox for support. To request deletion, email the developer.</p>
+
+<h2>Local monitoring</h2>
+<p>SiMon reads processor, memory and graphics activity, temperatures and network and disk
+transfer rates. Depending on the edition it can also display Neural Engine activity, power,
+fans and the apps using the most resources. It uses these readings for the menu, history,
+alerts and fan rules. Network and disk counters show amounts of data transferred, not content.</p>
+<p>Preferences and history are stored locally. Detailed CSV logs stay on your Mac for the
+selected retention period. If you turn logging off, existing files stay until you remove them.
+A shortcut can use the readings you request. You control what the shortcut does with them.</p>
+
+<h2>Other connections</h2>
+<p>The website edition checks GitHub for updates on launch and daily. It downloads updates
+when you click Update or enable automatic installation. When you measure connection speed,
+the macOS networkQuality tool exchanges test data with Apple’s servers. The disk test runs locally.</p>
+<p>SiMon has no advertising or third-party analytics SDKs. The developer does not sell
+your data or use it for cross-app tracking.</p>
 
 <h2>Changes</h2>
 <p>If this policy ever changes, the updated version will be published on this page
 with a new date.</p>
 
 <h2>Contact</h2>
-<p>Questions about privacy: <a href="mailto:simon_app@mail.ru">simon_app@mail.ru</a>.</p>
+<p>For privacy questions, email <a href="mailto:simon_app@mail.ru">simon_app@mail.ru</a>.</p>
 
 <footer>
 SiMon - System Monitor for Apple Silicon Macs.
